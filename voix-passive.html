@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice : Voix passive</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="exercise-header">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+            </a>
+            <h1 class="exercise-title">Exercice : Voix passive</h1>
+            <div style="width: 100px;"></div> <!-- Pour l'alignement -->
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-exercise">Exercice</button>
+            <button class="tab-btn" id="tab-results">Résultats & Corrections</button>
+        </div>
+        
+        <!-- Section Exercice -->
+        <section id="exercise-section" class="section active">
+            <div class="exercise-instruction">
+                ✏️ Exercice corrigé : Voix passive<br>
+                👉 Choisis la bonne transformation passive.
+            </div>
+            
+            <div class="student-info">
+                <h3>Informations de l'élève</h3>
+                <div>
+                    <label for="student-name">Nom :</label>
+                    <input type="text" id="student-name" class="info-input" placeholder="Entrez votre nom">
+                </div>
+            </div>
+            
+            <div class="exercise-container">
+                <!-- Les questions seront générées par JavaScript -->
+            </div>
+            
+            <div class="buttons">
+                <button class="reset-btn" id="reset-btn">
+                    <i class="fas fa-redo"></i> R&eacute;initialiser
+                </button>
+                <button class="submit-btn" id="submit-btn">
+                    <i class="fas fa-check-circle"></i> Valider les réponses
+                </button>
+                <button class="whatsapp-btn" id="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Envoyer via WhatsApp
+                </button>
+            </div>
+        </section>
+        
+        <!-- Section Résultats & Corrections -->
+        <section id="results-section" class="section">
+            <div class="results-header">
+                <h2><i class="fas fa-chart-bar"></i> Vos résultats - Voix passive</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="score-percentage">0%</span>
+                    </div>
+                    <div class="score-info">
+                        <p><strong id="score-text">0/10</strong> bonnes réponses</p>
+                        <p id="score-message">Complétez l'exercice pour voir vos résultats</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="corrections-container">
+                <h3><i class="fas fa-list-check"></i> Corrections détaillées</h3>
+                <div class="corrections-list" id="corrections-list">
+                    <!-- Les corrections seront générées par JavaScript -->
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button class="back-btn" id="back-to-exercise">
+                    <i class="fas fa-arrow-left"></i> Retour à l'exercice
+                </button>
+                <button class="whatsapp-btn" id="whatsapp-results-btn">
+                    <i class="fab fa-whatsapp"></i> Partager les résultats
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Données pour l'exercice Voix passive
+        const passiveVoiceData = {
+            title: "Exercice : Voix passive",
+            questions: [
+                {
+                    id: 1,
+                    question: "1. The cat chased the mouse.",
+                    options: [
+                        { letter: "A", text: "The mouse was chased by the cat.", correct: true },
+                        { letter: "B", text: "The mouse is chased by the cat.", correct: false }
+                    ],
+                    explanation: "Past simple active → Past simple passive: was/were + past participle"
+                },
+                {
+                    id: 2,
+                    question: "2. They have painted the walls blue.",
+                    options: [
+                        { letter: "A", text: "The walls have been painted blue.", correct: true },
+                        { letter: "B", text: "The walls are painted blue.", correct: false }
+                    ],
+                    explanation: "Present perfect active → Present perfect passive: have/has been + past participle"
+                },
+                {
+                    id: 3,
+                    question: "3. She will send the email tomorrow.",
+                    options: [
+                        { letter: "A", text: "The email will be sent tomorrow.", correct: true },
+                        { letter: "B", text: "The email is sent tomorrow.", correct: false }
+                    ],
+                    explanation: "Future simple active → Future simple passive: will be + past participle"
+                },
+                {
+                    id: 4,
+                    question: "4. The workers are constructing a new bridge.",
+                    options: [
+                        { letter: "A", text: "A new bridge is constructed by the workers.", correct: false },
+                        { letter: "B", text: "A new bridge is being constructed by the workers.", correct: true }
+                    ],
+                    explanation: "Present continuous active → Present continuous passive: is/are being + past participle"
+                },
+                {
+                    id: 5,
+                    question: "5. Someone had stolen the car before the police arrived.",
+                    options: [
+                        { letter: "A", text: "The car had been stolen before the police arrived.", correct: true },
+                        { letter: "B", text: "The car was stolen before the police arrived.", correct: false }
+                    ],
+                    explanation: "Past perfect active → Past perfect passive: had been + past participle"
+                },
+                {
+                    id: 6,
+                    question: "6. You must respect the rules.",
+                    options: [
+                        { letter: "A", text: "The rules must be respected.", correct: true },
+                        { letter: "B", text: "The rules must respect.", correct: false }
+                    ],
+                    explanation: "Modal verbs active → Modal verbs passive: modal + be + past participle"
+                },
+                {
+                    id: 7,
+                    question: "7. They serve delicious coffee here.",
+                    options: [
+                        { letter: "A", text: "Delicious coffee is served here.", correct: true },
+                        { letter: "B", text: "Delicious coffee serves here.", correct: false }
+                    ],
+                    explanation: "Present simple active → Present simple passive: is/are + past participle"
+                },
+                {
+                    id: 8,
+                    question: "8. The company has hired three new employees.",
+                    options: [
+                        { letter: "A", text: "Three new employees have been hired.", correct: true },
+                        { letter: "B", text: "Three new employees were hired.", correct: false }
+                    ],
+                    explanation: "Present perfect active → Present perfect passive: have/has been + past participle"
+                },
+                {
+                    id: 9,
+                    question: "9. The teacher was explaining the lesson when the bell rang.",
+                    options: [
+                        { letter: "A", text: "The lesson was being explained when the bell rang.", correct: true },
+                        { letter: "B", text: "The lesson was explained when the bell rang.", correct: false }
+                    ],
+                    explanation: "Past continuous active → Past continuous passive: was/were being + past participle"
+                },
+                {
+                    id: 10,
+                    question: "10. Nobody had watered the plants for weeks.",
+                    options: [
+                        { letter: "A", text: "The plants hadn't been watered for weeks.", correct: true },
+                        { letter: "B", text: "The plants weren't watered for weeks.", correct: false }
+                    ],
+                    explanation: "Past perfect active → Past perfect passive: had been + past participle (forme négative)"
+                }
+            ]
+        };
+
+        // Initialiser l'exercice
+        document.addEventListener('DOMContentLoaded', function() {
+            // Générer les questions
+            const container = document.querySelector('.exercise-container');
+            passiveVoiceData.questions.forEach(q => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <p>${q.question}</p>
+                    <div class="options">
+                        ${q.options.map(opt => `
+                            <div class="option" data-question="${q.id}" data-answer="${opt.letter}">
+                                <span class="option-letter">${opt.letter}</span>
+                                <span>${opt.text}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+
+            // Utiliser les fonctions du script commun
+            setupExerciseEvents(passiveVoiceData, "Exercice Voix passive");
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

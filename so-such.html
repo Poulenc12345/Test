@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice : So / Such</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="exercise-header">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+            </a>
+            <h1 class="exercise-title">Exercice : So / Such</h1>
+            <div style="width: 100px;"></div> <!-- Pour l'alignement -->
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-exercise">Exercice</button>
+            <button class="tab-btn" id="tab-results">Résultats & Corrections</button>
+        </div>
+        
+        <!-- Section Exercice -->
+        <section id="exercise-section" class="section active">
+            <div class="exercise-instruction">
+                ✏️ Exercice : Différence entre "So" et "Such"<br>
+                👉 Choisis entre "so" et "such" pour compléter les phrases.
+            </div>
+            
+            <div class="student-info">
+                <h3>Informations de l'élève</h3>
+                <div>
+                    <label for="student-name">Nom :</label>
+                    <input type="text" id="student-name" class="info-input" placeholder="Entrez votre nom">
+                </div>
+            </div>
+            
+            <div class="exercise-container">
+                <!-- Les questions seront générées par JavaScript -->
+            </div>
+            
+            <div class="buttons">
+                <button class="reset-btn" id="reset-btn">
+                    <i class="fas fa-redo"></i> R&eacute;initialiser
+                </button>
+                <button class="submit-btn" id="submit-btn">
+                    <i class="fas fa-check-circle"></i> Valider les réponses
+                </button>
+                <button class="whatsapp-btn" id="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Envoyer via WhatsApp
+                </button>
+            </div>
+        </section>
+        
+        <!-- Section Résultats & Corrections -->
+        <section id="results-section" class="section">
+            <div class="results-header">
+                <h2><i class="fas fa-chart-bar"></i> Vos résultats - So/Such</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="score-percentage">0%</span>
+                    </div>
+                    <div class="score-info">
+                        <p><strong id="score-text">0/10</strong> bonnes réponses</p>
+                        <p id="score-message">Complétez l'exercice pour voir vos résultats</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="corrections-container">
+                <h3><i class="fas fa-list-check"></i> Corrections détaillées</h3>
+                <div class="corrections-list" id="corrections-list">
+                    <!-- Les corrections seront générées par JavaScript -->
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button class="back-btn" id="back-to-exercise">
+                    <i class="fas fa-arrow-left"></i> Retour à l'exercice
+                </button>
+                <button class="whatsapp-btn" id="whatsapp-results-btn">
+                    <i class="fab fa-whatsapp"></i> Partager les résultats
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Données pour l'exercice So/Such
+        const soSuchData = {
+            title: "Exercice : So / Such",
+            questions: [
+                {
+                    id: 1,
+                    question: "It was _____ hot that we couldn't sleep.",
+                    options: [
+                        { letter: "A", text: "so", correct: true },
+                        { letter: "B", text: "such", correct: false }
+                    ],
+                    explanation: "'So' est utilisé avec des adjectifs seuls (hot = adjectif)"
+                },
+                {
+                    id: 2,
+                    question: "She has _____ beautiful eyes!",
+                    options: [
+                        { letter: "A", text: "so", correct: false },
+                        { letter: "B", text: "such", correct: true }
+                    ],
+                    explanation: "'Such' est utilisé avec des noms (eyes = nom)"
+                },
+                {
+                    id: 3,
+                    question: "He's _____ a good singer.",
+                    options: [
+                        { letter: "A", text: "so", correct: false },
+                        { letter: "B", text: "such", correct: true }
+                    ],
+                    explanation: "'Such' est suivi de 'a/an' + adjectif + nom (a good singer)"
+                },
+                {
+                    id: 4,
+                    question: "The movie was _____ boring that I fell asleep.",
+                    options: [
+                        { letter: "A", text: "so", correct: true },
+                        { letter: "B", text: "such", correct: false }
+                    ],
+                    explanation: "'So' + adjectif + that (boring = adjectif)"
+                },
+                {
+                    id: 5,
+                    question: "It was _____ an interesting book.",
+                    options: [
+                        { letter: "A", text: "so", correct: false },
+                        { letter: "B", text: "such", correct: true }
+                    ],
+                    explanation: "'Such' + a/an + adjectif + nom (an interesting book)"
+                },
+                {
+                    id: 6,
+                    question: "I was _____ tired after work.",
+                    options: [
+                        { letter: "A", text: "so", correct: true },
+                        { letter: "B", text: "such", correct: false }
+                    ],
+                    explanation: "'So' + adjectif sans 'that' (tired = adjectif)"
+                },
+                {
+                    id: 7,
+                    question: "They have _____ nice friends.",
+                    options: [
+                        { letter: "A", text: "so", correct: false },
+                        { letter: "B", text: "such", correct: true }
+                    ],
+                    explanation: "'Such' + adjectif + nom pluriel (nice friends)"
+                },
+                {
+                    id: 8,
+                    question: "The weather is _____ perfect today!",
+                    options: [
+                        { letter: "A", text: "so", correct: true },
+                        { letter: "B", text: "such", correct: false }
+                    ],
+                    explanation: "'So' + adjectif (perfect = adjectif)"
+                },
+                {
+                    id: 9,
+                    question: "It was _____ a terrible mistake.",
+                    options: [
+                        { letter: "A", text: "so", correct: false },
+                        { letter: "B", text: "such", correct: true }
+                    ],
+                    explanation: "'Such' + a/an + adjectif + nom (a terrible mistake)"
+                },
+                {
+                    id: 10,
+                    question: "She speaks _____ quickly.",
+                    options: [
+                        { letter: "A", text: "so", correct: true },
+                        { letter: "B", text: "such", correct: false }
+                    ],
+                    explanation: "'So' + adverbe (quickly = adverbe)"
+                }
+            ]
+        };
+
+        // Initialiser l'exercice
+        document.addEventListener('DOMContentLoaded', function() {
+            // Générer les questions
+            const container = document.querySelector('.exercise-container');
+            soSuchData.questions.forEach(q => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <p>${q.question}</p>
+                    <div class="options">
+                        ${q.options.map(opt => `
+                            <div class="option" data-question="${q.id}" data-answer="${opt.letter}">
+                                <span class="option-letter">${opt.letter}</span>
+                                <span>${opt.text}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+
+            // Utiliser les fonctions du script commun
+            setupExerciseEvents(soSuchData, "Exercice So/Such");
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

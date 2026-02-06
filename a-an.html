@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice : A / An</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="exercise-header">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+            </a>
+            <h1 class="exercise-title">Exercice : A / An</h1>
+            <div style="width: 100px;"></div> <!-- Pour l'alignement -->
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-exercise">Exercice</button>
+            <button class="tab-btn" id="tab-results">Résultats & Corrections</button>
+        </div>
+        
+        <!-- Section Exercice -->
+        <section id="exercise-section" class="section active">
+            <div class="exercise-instruction">
+                ✏️ Exercice : Articles indéfinis "A" et "An"<br>
+                👉 Choisis entre "a" et "an" selon le son qui suit.
+            </div>
+            
+            <div class="student-info">
+                <h3>Informations de l'élève</h3>
+                <div>
+                    <label for="student-name">Nom :</label>
+                    <input type="text" id="student-name" class="info-input" placeholder="Entrez votre nom">
+                </div>
+            </div>
+            
+            <div class="exercise-container">
+                <!-- Les questions seront générées par JavaScript -->
+            </div>
+            
+            <div class="buttons">
+                <button class="reset-btn" id="reset-btn">
+                    <i class="fas fa-redo"></i> R&eacute;initialiser
+                </button>
+                <button class="submit-btn" id="submit-btn">
+                    <i class="fas fa-check-circle"></i> Valider les réponses
+                </button>
+                <button class="whatsapp-btn" id="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Envoyer via WhatsApp
+                </button>
+            </div>
+        </section>
+        
+        <!-- Section Résultats & Corrections -->
+        <section id="results-section" class="section">
+            <div class="results-header">
+                <h2><i class="fas fa-chart-bar"></i> Vos résultats - A/An</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="score-percentage">0%</span>
+                    </div>
+                    <div class="score-info">
+                        <p><strong id="score-text">0/15</strong> bonnes réponses</p>
+                        <p id="score-message">Complétez l'exercice pour voir vos résultats</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="corrections-container">
+                <h3><i class="fas fa-list-check"></i> Corrections détaillées</h3>
+                <div class="corrections-list" id="corrections-list">
+                    <!-- Les corrections seront générées par JavaScript -->
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button class="back-btn" id="back-to-exercise">
+                    <i class="fas fa-arrow-left"></i> Retour à l'exercice
+                </button>
+                <button class="whatsapp-btn" id="whatsapp-results-btn">
+                    <i class="fab fa-whatsapp"></i> Partager les résultats
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Données pour l'exercice A/An
+        const aAnData = {
+            title: "Exercice : A / An",
+            questions: [
+                {
+                    id: 1,
+                    question: "I need _____ umbrella.",
+                    options: [
+                        { letter: "A", text: "a", correct: false },
+                        { letter: "B", text: "an", correct: true }
+                    ],
+                    explanation: "'Umbrella' commence par un son voyelle /ʌ/, donc 'an'"
+                },
+                {
+                    id: 2,
+                    question: "She is _____ doctor.",
+                    options: [
+                        { letter: "A", text: "a", correct: true },
+                        { letter: "B", text: "an", correct: false }
+                    ],
+                    explanation: "'Doctor' commence par un son consonne /d/, donc 'a'"
+                },
+                {
+                    id: 3,
+                    question: "He waited for _____ hour.",
+                    options: [
+                        { letter: "A", text: "a", correct: false },
+                        { letter: "B", text: "an", correct: true }
+                    ],
+                    explanation: "'Hour' commence par un son voyelle /aʊ/ (le 'h' est muet)"
+                },
+                {
+                    id: 4,
+                    question: "It's _____ honest mistake.",
+                    options: [
+                        { letter: "A", text: "a", correct: false },
+                        { letter: "B", text: "an", correct: true }
+                    ],
+                    explanation: "'Honest' commence par un son voyelle /ɒ/ (le 'h' est muet)"
+                },
+                {
+                    id: 5,
+                    question: "We saw _____ unicorn in the story.",
+                    options: [
+                        { letter: "A", text: "a", correct: false },
+                        { letter: "B", text: "an", correct: true }
+                    ],
+                    explanation: "'Unicorn' commence par un son voyelle /juː/, donc 'an'"
+                },
+                {
+                    id: 6,
+                    question: "She has _____ university degree.",
+                    options: [
+                        { letter: "A", text: "a", correct: true },
+                        { letter: "B", text: "an", correct: false }
+                    ],
+                    explanation: "'University' commence par un son consonne /j/, donc 'a'"
+                },
+                {
+                    id: 7,
+                    question: "He's _____ European citizen.",
+                    options: [
+                        { letter: "A", text: "a", correct: false },
+                        { letter: "B", text: "an", correct: true }
+                    ],
+                    explanation: "'European' commence par un son voyelle /jʊ/, donc 'an'"
+                },
+                {
+                    id: 8,
+                    question: "I bought _____ new car.",
+                    options: [
+                        { letter: "A", text: "a", correct: true },
+                        { letter: "B", text: "an", correct: false }
+                    ],
+                    explanation: "'New' commence par un son consonne /n/, donc 'a'"
+                },
+                {
+                    id: 9,
+                    question: "It was _____ awful experience.",
+                    options: [
+                        { letter: "A", text: "a", correct: false },
+                        { letter: "B", text: "an", correct: true }
+                    ],
+                    explanation: "'Awful' commence par un son voyelle /ɔː/, donc 'an'"
+                },
+                {
+                    id: 10,
+                    question: "She's _____ MBA student.",
+                    options: [
+                        { letter: "A", text: "a", correct: false },
+                        { letter: "B", text: "an", correct: true }
+                    ],
+                    explanation: "MBA commence par un son voyelle /em/, donc 'an'"
+                },
+                {
+                    id: 11,
+                    question: "He works as _____ FBI agent.",
+                    options: [
+                        { letter: "A", text: "a", correct: false },
+                        { letter: "B", text: "an", correct: true }
+                    ],
+                    explanation: "FBI commence par un son voyelle /ef/, donc 'an'"
+                },
+                {
+                    id: 12,
+                    question: "It's _____ unique opportunity.",
+                    options: [
+                        { letter: "A", text: "a", correct: true },
+                        { letter: "B", text: "an", correct: false }
+                    ],
+                    explanation: "'Unique' commence par un son consonne /j/, donc 'a'"
+                },
+                {
+                    id: 13,
+                    question: "We need _____ USB cable.",
+                    options: [
+                        { letter: "A", text: "a", correct: false },
+                        { letter: "B", text: "an", correct: true }
+                    ],
+                    explanation: "USB commence par un son voyelle /juː/, donc 'an'"
+                },
+                {
+                    id: 14,
+                    question: "She gave me _____ useful tip.",
+                    options: [
+                        { letter: "A", text: "a", correct: true },
+                        { letter: "B", text: "an", correct: false }
+                    ],
+                    explanation: "'Useful' commence par un son consonne /j/, donc 'a'"
+                },
+                {
+                    id: 15,
+                    question: "He's _____ honorable man.",
+                    options: [
+                        { letter: "A", text: "a", correct: false },
+                        { letter: "B", text: "an", correct: true }
+                    ],
+                    explanation: "'Honorable' commence par un son voyelle /ɒ/ (le 'h' est muet)"
+                }
+            ]
+        };
+
+        // Initialiser l'exercice
+        document.addEventListener('DOMContentLoaded', function() {
+            // Générer les questions
+            const container = document.querySelector('.exercise-container');
+            aAnData.questions.forEach(q => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <p>${q.question}</p>
+                    <div class="options">
+                        ${q.options.map(opt => `
+                            <div class="option" data-question="${q.id}" data-answer="${opt.letter}">
+                                <span class="option-letter">${opt.letter}</span>
+                                <span>${opt.text}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+
+            // Utiliser les fonctions du script commun
+            setupExerciseEvents(aAnData, "Exercice A/An");
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
